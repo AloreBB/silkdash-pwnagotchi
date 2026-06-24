@@ -20,29 +20,41 @@ A Hollow Knight / Silksong inspired web dashboard plugin for [Pwnagotchi](https:
 
 ## Installation
 
-1. Copy the plugin file:
+### One-command install (recommended)
+
+SSH into your Pwnagotchi and run:
 
 ```bash
-sudo cp silkdash.py /usr/local/share/pwnagotchi/custom-plugins/
+curl -sSL https://raw.githubusercontent.com/AloreBB/silkdash-pwnagotchi/main/install.sh | sudo bash
 ```
 
-2. Add to your `/etc/pwnagotchi/config.toml`:
-
-```toml
-[main.plugins.silkdash]
-enabled = true
-```
-
-3. Restart Pwnagotchi:
-
-```bash
-sudo systemctl restart pwnagotchi
-```
-
-4. Open in your browser:
+That's it — the script downloads the plugin, registers it in `config.toml`, and
+restarts Pwnagotchi automatically. Then open:
 
 ```
 http://<your-pwnagotchi-ip>:8080/plugins/silkdash/
+```
+
+### Manual install
+
+If you prefer doing it by hand (or the one-liner is blocked):
+
+```bash
+# 1. download the plugin
+sudo curl -sSL https://raw.githubusercontent.com/AloreBB/silkdash-pwnagotchi/main/silkdash.py \
+  -o /usr/local/share/pwnagotchi/custom-plugins/silkdash.py
+
+# 2. add to /etc/pwnagotchi/config.toml
+printf '\n[main.plugins.silkdash]\nenabled = true\n' | sudo tee -a /etc/pwnagotchi/config.toml
+
+# 3. restart
+sudo systemctl restart pwnagotchi
+```
+
+### Uninstall
+
+```bash
+curl -sSL https://raw.githubusercontent.com/AloreBB/silkdash-pwnagotchi/main/uninstall.sh | sudo bash
 ```
 
 ## How It Works
