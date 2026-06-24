@@ -53,21 +53,19 @@ sudo systemctl restart pwnagotchi
 
 ### Uninstall
 
+Three commands, no downloads needed:
+
 ```bash
-curl -sSL https://raw.githubusercontent.com/AloreBB/silkdash-pwnagotchi/main/uninstall.sh | sudo bash
+sudo rm -f /usr/local/share/pwnagotchi/custom-plugins/silkdash.py
+sudo sed -i '/silkdash/d' /etc/pwnagotchi/config.toml
+sudo systemctl restart pwnagotchi
 ```
 
 ## How It Works
 
-SilkDash is a single-file Pwnagotchi plugin that:
-
-- Serves an HTML dashboard via Flask (Pwnagotchi's built-in web server)
-- Reads `.pcap` files from `/home/pi/handshakes/` for captured handshakes
-- Reads `wpa-sec.cracked.potfile` and `.pcap.cracked` files for cracked passwords
-- Uses the native `/ui` endpoint for the live Pwnagotchi face
-- All pixel art characters are inline SVGs with `shape-rendering: crispEdges`
-
-No API keys, no external services, no extra dependencies.
+A single-file plugin. No API keys, no external services, no extra dependencies.
+It reads your local `handshakes/` folder and renders everything through
+Pwnagotchi's built-in Flask web server.
 
 ## Compatibility
 

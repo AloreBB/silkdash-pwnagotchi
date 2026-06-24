@@ -119,4 +119,4 @@ PORT="$(grep -oE 'ui\.web\.port\s*=\s*[0-9]+' "$CONFIG_FILE" 2>/dev/null \
 echo ""
 printf "${G}${B}✓ SilkDash installed!${N}\n"
 printf "Open: ${C}http://${IP:-<pwnagotchi-ip>}:${PORT:-8080}/plugins/silkdash/${N}\n"
-printf "${D}Remove later with: curl -sSL $REPO_RAW/install.sh | sudo bash -s -- --uninstall${N}\n\n"
+printf "${D}Uninstall anytime: sudo rm $PLUGIN_DIR/$PLUGIN_NAME.py && sudo systemctl restart pwnagotchi${N}\n\n"
